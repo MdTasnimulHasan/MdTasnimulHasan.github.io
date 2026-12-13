@@ -160,7 +160,8 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .job h3{font-size:19px}
 .job .where{font:13px var(--mono);color:var(--accent);margin:2px 0 8px}
 .job ul{padding-left:18px;color:var(--muted);font-size:15px}
-.job li{margin-bottom:4px}
+.job li{margin-bottom:6px}
+.job li strong{color:var(--text);font-weight:600}
 
 /* publications */
 .pubs{list-style:none}
@@ -486,8 +487,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <h3>Autonomous Fire-Fighting Robot Based on Image Processing</h3>
           <p class="tag">A low-cost robot that finds fire with a webcam, drives to it and puts it out, using classical vision only.</p>
           <ul>
-            <li>Built a fire detector from HSV colour rules, Otsu thresholding and morphology.</li>
-            <li><strong>93.89% accuracy</strong> on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
+            <li>Built a fire detector pipeline with <strong>93.89% accuracy</strong> on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
             <li>Raspberry Pi 3 for vision; Arduino for motors, sonar, IR sensor and extinguisher arm.</li>
           </ul>
           <div class="chips"><span class="chip">OpenCV</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">Sensor fusion</span></div>
@@ -560,33 +560,39 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
     <div class="timeline">
       <div class="job now">
         <h3>Computer Vision / AI Engineer</h3>
-        <div class="where">FingerVision Inc., Tokyo · current · 3 years</div>
+        <div class="where">FingerVision Inc. (株式会社FingerVision), Tokyo · current · 3 years</div>
         <ul>
-          <li>Leveraged Vision-Language Models so robots can understand visual scenes, follow natural-language instructions and acquire physical skills from human demonstrations and teleoperation.</li>
-          <li>Developed and deployed end-to-end perception for kitchen robotics and food analysis: detection, instance segmentation, multi-object tracking, anomaly detection and robot motion planning.</li>
-          <li>Optimised and benchmarked Qwen-VL, YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR and D-FINE; built custom datasets and SAM / SAM 2 auto-annotation pipelines.</li>
+          <li>Leveraged Vision-Language Models (VLMs) to enable robots to understand visual scenes, follow natural-language instructions, and acquire physical skills through human demonstrations and teleoperation.</li>
+          <li>Developed and deployed end-to-end perception systems for (1) Kitchen Robotics and (2) Food Analysis, spanning object detection, instance segmentation, multi-object tracking, anomaly detection, and robot motion planning.</li>
+          <li>Optimized and benchmarked Qwen-VL, YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR, and D-FINE; developed custom datasets and SAM / SAM 2-based automated annotation pipelines.</li>
+          <li>Deployed vision pipelines on physical robots with ROS 2.</li>
         </ul>
       </div>
       <div class="job">
         <h3>Research Assistant (AI)</h3>
-        <div class="where">Sony Computer Science Laboratories, Tokyo · 2 years</div>
+        <div class="where">Sony Computer Science Laboratories (Sony CSL), Tokyo · 2 years</div>
         <ul>
-          <li>Built AI solutions for greenwashing detection and remittance anomaly detection.</li>
-          <li>Applied and fine-tuned LLMs with RAG pipelines for document analysis, knowledge retrieval and anomaly detection on proprietary financial data.</li>
+          <li>Developed AI solutions for two projects: (1) Greenwashing Detection and (2) Remittance Anomaly Detection.</li>
+          <li>Applied and fine-tuned LLMs, integrating Retrieval-Augmented Generation (RAG) pipelines for document analysis, knowledge retrieval, and anomaly detection using proprietary financial datasets.</li>
+          <li>Developed LLM-powered solutions to extract insights from financial documents and improve contextual understanding of domain-specific information.</li>
         </ul>
       </div>
       <div class="job">
         <h3>Deep Learning Engineering Intern</h3>
-        <div class="where">Incubit Inc., Tokyo · 6 months</div>
+        <div class="where">Incubit Inc. (株式会社インキュビット), Tokyo · 6 months</div>
         <ul>
-          <li>Implemented and benchmarked DGCNN, Point Transformer and SPU-Net for 3D point cloud segmentation and classification with PyTorch and Open3D-ML.</li>
+          <li>Implemented and benchmarked 3D point cloud models DGCNN, Point Transformer, and SPU-Net for segmentation and classification using PyTorch and Open3D-ML.</li>
         </ul>
       </div>
       <div class="job">
         <h3>Student Researcher</h3>
         <div class="where">Y. Sato Laboratory (UT-Vision), The University of Tokyo</div>
         <ul>
-          <li>Egocentric video understanding: hand-object contact (BMVC 2021), object instance identification (EPIC@CVPR 2022), interaction anomaly detection (MSc thesis 2024), assembly region segmentation (MIRU 2026) and week-long video grounding (2026).</li>
+          <li><strong>Week-Long Egocentric Video Grounding (2026):</strong> Defined a new task of temporal grounding over a full week of egocentric video, built a dataset of 1,009 human-checked queries over 6 people × 7 days, and proposed a training-free coarse-to-fine baseline with Qwen3-VL.</li>
+          <li><strong>Assembly Region Segmentation from Video and Assembly Step Diagram (MIRU 2026):</strong> Introduced a novel task and two-stage framework combining a sketch-to-image diffusion model (Stable Diffusion + ControlNet) with a temporal transformer to segment assembly regions in video using step diagrams as queries.</li>
+          <li><strong>Hand-Object Interaction Anomaly Detection in Egocentric Videos (MSc Thesis 2024):</strong> Developed an unsupervised GAN-based framework for detecting anomalous hand-object interactions in egocentric videos, introducing two benchmark datasets and leveraging optical flow reconstruction for improved anomaly detection in diverse real-world environments.</li>
+          <li><strong>Object Instance Identification in Dynamic Environments from Egocentric Videos (EPIC@CVPR 2022 Extended Abstract):</strong> Developed a benchmark of 1,500+ object instances from the EPIC-KITCHENS dataset to investigate object instance identification in dynamic, human-object interaction environments.</li>
+          <li><strong>Hand-Object Contact Prediction in Egocentric Videos (BMVC 2021):</strong> Developed a semi-supervised video-based hand-object contact prediction framework using motion-based pseudo-labeling and guided progressive label correction to improve training data quality with limited trusted annotations.</li>
         </ul>
       </div>
     </div>
