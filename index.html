@@ -141,7 +141,8 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .proj li strong{color:var(--text);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:12px var(--mono);padding:3px 9px;border-radius:999px;background:rgba(34,211,238,.08);color:#9be8f5;border:1px solid rgba(34,211,238,.2)}
-.proj.hide{display:none}
+.proj.hide,.proj-group.hide{display:none}
+.proj-group h3.small{margin:8px 0 14px}
 .links{margin-top:14px;font-size:14px;display:flex;gap:16px}
 
 /* compact cards */
@@ -164,7 +165,7 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .job li strong{color:var(--text);font-weight:600}
 
 /* publications */
-.pubs{list-style:none}
+.pubs{list-style:none;margin-top:20px}
 .pub{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){.pub{grid-template-columns:1fr;gap:4px}}
 .pub .venue{font:600 13px var(--mono);color:var(--accent2)}
@@ -196,7 +197,7 @@ h3.small{font-size:17px;margin-bottom:10px}
 /* contact */
 .contact{text-align:center;padding:90px 0;background:radial-gradient(600px 260px at 50% 0%,rgba(34,211,238,.10),transparent 70%)}
 .contact h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
-.contact p{color:var(--muted);max-width:560px;margin:0 auto 26px}
+.contact p{color:var(--muted);max-width:820px;margin:0 auto}
 .contact .cta{justify-content:center}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:13px;text-align:center}
 
@@ -214,9 +215,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
     <div class="navlinks">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#publications">Publications</a>
       <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -449,6 +450,41 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
         </div>
       </article>
 
+      <!-- Sony CSL -->
+      <div class="proj-group" data-cat="vlm">
+        <h3 class="small">LLM / RAG work · Sony CSL</h3>
+      <div class="grid2">
+        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+          <div class="body">
+            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+            <h3>Greenwashing Detection</h3>
+            <p class="tag">LLMs with retrieval-augmented generation to assess ESG claims in financial documents.</p>
+            <ul class="steps">
+              <li>Parse sustainability and annual reports into short passages.</li>
+              <li>Embed each chunk and store it in a vector index.</li>
+              <li>Retrieve the top-k evidence passages for each ESG claim.</li>
+              <li>An LLM reads claim + evidence and judges whether it is supported or likely greenwashing, citing its sources.</li>
+            </ul>
+            <div class="chips"><span class="chip">LLM fine-tuning</span><span class="chip">RAG</span><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
+          </div>
+        </article>
+        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+          <div class="body">
+            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+            <h3>Remittance Anomaly Detection</h3>
+            <p class="tag">Deep learning and LLMs to find unusual money transfers in confidential financial data.</p>
+            <ul class="steps">
+              <li>Remittance records: amount, countries, timing, sender / receiver history.</li>
+              <li>An anomaly model learns normal patterns and scores each transfer.</li>
+              <li>For high-score transfers, RAG pulls related past cases and reference knowledge.</li>
+              <li>An LLM confirms the anomaly and explains why, for analysts.</li>
+            </ul>
+            <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">PyTorch</span></div>
+          </div>
+        </article>
+      </div>
+      </div>
+
       <!-- Fire robot -->
       <article class="proj flip" data-cat="classic perception">
         <div class="media">
@@ -493,38 +529,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 
     </div>
 
-    <!-- Sony CSL compact -->
-    <h3 class="small" style="margin:44px 0 16px">LLM / RAG work · Sony CSL</h3>
-    <div class="grid2">
-      <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
-        <div class="body">
-          <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
-          <h3>Greenwashing Detection</h3>
-          <p class="tag">LLMs with retrieval-augmented generation to assess ESG claims in financial documents.</p>
-          <ul class="steps">
-            <li>Parse sustainability and annual reports into short passages.</li>
-            <li>Embed each chunk and store it in a vector index.</li>
-            <li>Retrieve the top-k evidence passages for each ESG claim.</li>
-            <li>An LLM reads claim + evidence and judges whether it is supported or likely greenwashing, citing its sources.</li>
-          </ul>
-          <div class="chips"><span class="chip">LLM fine-tuning</span><span class="chip">RAG</span><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
-        </div>
-      </article>
-      <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
-        <div class="body">
-          <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
-          <h3>Remittance Anomaly Detection</h3>
-          <p class="tag">Deep learning and LLMs to find unusual money transfers in confidential financial data.</p>
-          <ul class="steps">
-            <li>Remittance records: amount, countries, timing, sender / receiver history.</li>
-            <li>An anomaly model learns normal patterns and scores each transfer.</li>
-            <li>For high-score transfers, RAG pulls related past cases and reference knowledge.</li>
-            <li>An LLM confirms the anomaly and explains why, for analysts.</li>
-          </ul>
-          <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">PyTorch</span></div>
-        </div>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -574,46 +578,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
 </section>
 
-<!-- PUBLICATIONS -->
-<section id="publications">
-  <div class="wrap">
-    <div class="sec-head"><h2>Publications</h2></div>
-    <p class="sec-sub">Full list also on <a href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Md-Hasan-152" target="_blank" rel="noopener">ResearchGate</a>.</p>
-    <ul class="pubs">
-      <li class="pub"><div class="venue">MIRU 2026</div><div><div class="t">Assembly Region Segmentation from Video and Assembly Step Diagram</div><div class="a"><b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">The 29th Meeting on Image Recognition and Understanding</div></div></li>
-      <li class="pub"><div class="venue">EPIC@CVPR 2022</div><div><div class="t">Object Instance Identification in Dynamic Environments</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">Joint 1st Ego4D and 10th EPIC Workshop, extended abstract · <a href="https://arxiv.org/abs/2206.05319" target="_blank" rel="noopener">arXiv</a></div></div></li>
-      <li class="pub"><div class="venue">MIRU 2022</div><div><div class="t">Object Instance Identification in Dynamic Environment</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">25th Symposium on Image Recognition and Understanding, poster</div></div></li>
-      <li class="pub"><div class="venue">BMVC 2021</div><div><div class="t">Hand-Object Contact Prediction via Motion-Based Pseudo-Labeling and Guided Progressive Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">British Machine Vision Conference · <a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv</a></div></div></li>
-      <li class="pub"><div class="venue">MIRU 2021</div><div><div class="t">Hand-Object Contact Judgment from Video Based on Guided Sequential Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">24th Symposium on Image Recognition and Understanding · <span class="award">★ Interactive Presentation Award</span></div></div></li>
-      <li class="pub"><div class="venue">TENSYMP 2019</div><div><div class="t">Autonomous Fire Fighter Robot Based on Image Processing</div><div class="a">AQM Sazzad Sayyed, <b>Md Tasnimul Hasan</b>, Shakib Mahmood, Abdul Rakib Hossain</div><div class="x">IEEE Region 10 Symposium · <a href="https://ieeexplore.ieee.org/document/8971157" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
-      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A Highly Linear CMOS Amplifier at 5.8 GHz Bolstered with Active Post-distortion for Wireless Applications</div><div class="a"><b>Md Tasnimul Hasan</b>, Md Zahidul Islam, Shakil Mahmud Olee, Md Tahmidul Alam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/abstract/document/9026493" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
-      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A High Data Rate Swing Enhanced CMOS Pulse Generator with an Overhead Reducing Technique</div><div class="a">Md. Tahmidul Alam, Shakil Mahmud Olee, <b>Md. Tasnimul Hasan</b>, Md. Zahidul Islam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/document/9026547" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
-      <li class="pub"><div class="venue">WiSPNET 2019</div><div><div class="t">A Cyber-Secured MQTT Based Offline Automation System</div><div class="a">Nahian Ibn Hasan, <b>Md Tasnimul Hasan</b>, Nazmul Haque Turja, Rishad Raiyan, Shuvagata Saha, Md Farhad Hossain</div><div class="x">Intl. Conf. on Wireless Communications, Signal Processing and Networking · <a href="https://ieeexplore.ieee.org/document/9032743" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
-    </ul>
-    <h3 class="small" style="margin-top:36px">Datasets</h3>
-    <ul class="list">
-      <li><b>EK-Instance</b>: benchmark of 1,500+ object instances built on EPIC-KITCHENS for instance identification in dynamic scenes.</li>
-      <li><b>Egonomaly</b>: anomalies in daily life from an egocentric view (gait and hand-object interaction), including lab-recorded and Ego4D-mined subsets.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head"><h2>Technical skills</h2></div>
-    <p class="sec-sub">The tools I use day to day, grouped by where they sit in a perception stack.</p>
-    <div class="skills">
-      <div class="sk"><h4>Computer vision</h4><div class="chips"><span class="chip">Object detection</span><span class="chip">Instance segmentation</span><span class="chip">Multi-object tracking</span><span class="chip">Pose estimation</span><span class="chip">Video understanding</span><span class="chip">Anomaly detection</span><span class="chip">3D point clouds</span></div></div>
-      <div class="sk"><h4>Models</h4><div class="chips"><span class="chip">YOLO</span><span class="chip">RF-DETR</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">Mask R-CNN</span><span class="chip">Mask2Former</span><span class="chip">MaskDINO</span><span class="chip">SAM / SAM 2</span><span class="chip">DGCNN</span><span class="chip">Point Transformer</span></div></div>
-      <div class="sk"><h4>Foundation models</h4><div class="chips"><span class="chip">Qwen-VL / Qwen3-VL</span><span class="chip">LLMs / VLMs</span><span class="chip">RAG</span><span class="chip">Stable Diffusion</span><span class="chip">ControlNet</span><span class="chip">Transformers</span><span class="chip">Local GPU inference</span></div></div>
-      <div class="sk"><h4>Deep learning</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">Open3D-ML</span><span class="chip">Temporal / video models</span><span class="chip">GANs</span><span class="chip">Semi-supervised learning</span><span class="chip">Diffusion models</span></div></div>
-      <div class="sk"><h4>Robotics &amp; systems</h4><div class="chips"><span class="chip">ROS 2</span><span class="chip">MCAP</span><span class="chip">Multi-camera sync</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">FPGA</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
-      <div class="sk"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">MATLAB</span><span class="chip">Verilog</span><span class="chip">Assembly</span><span class="chip">OpenCV</span></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- EDUCATION -->
 <section id="education">
   <div class="wrap">
@@ -651,17 +615,49 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
 </section>
 
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head"><h2>Publications</h2></div>
+    <ul class="pubs">
+      <li class="pub"><div class="venue">MIRU 2026</div><div><div class="t">Assembly Region Segmentation from Video and Assembly Step Diagram</div><div class="a"><b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">The 29th Meeting on Image Recognition and Understanding</div></div></li>
+      <li class="pub"><div class="venue">EPIC@CVPR 2022</div><div><div class="t">Object Instance Identification in Dynamic Environments</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">Joint 1st Ego4D and 10th EPIC Workshop, extended abstract · <a href="https://arxiv.org/abs/2206.05319" target="_blank" rel="noopener">arXiv</a></div></div></li>
+      <li class="pub"><div class="venue">MIRU 2022</div><div><div class="t">Object Instance Identification in Dynamic Environment</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">25th Symposium on Image Recognition and Understanding, poster</div></div></li>
+      <li class="pub"><div class="venue">BMVC 2021</div><div><div class="t">Hand-Object Contact Prediction via Motion-Based Pseudo-Labeling and Guided Progressive Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">British Machine Vision Conference · <a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv</a></div></div></li>
+      <li class="pub"><div class="venue">MIRU 2021</div><div><div class="t">Hand-Object Contact Judgment from Video Based on Guided Sequential Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">24th Symposium on Image Recognition and Understanding · <span class="award">★ Interactive Presentation Award</span></div></div></li>
+      <li class="pub"><div class="venue">TENSYMP 2019</div><div><div class="t">Autonomous Fire Fighter Robot Based on Image Processing</div><div class="a">AQM Sazzad Sayyed, <b>Md Tasnimul Hasan</b>, Shakib Mahmood, Abdul Rakib Hossain</div><div class="x">IEEE Region 10 Symposium · <a href="https://ieeexplore.ieee.org/document/8971157" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A Highly Linear CMOS Amplifier at 5.8 GHz Bolstered with Active Post-distortion for Wireless Applications</div><div class="a"><b>Md Tasnimul Hasan</b>, Md Zahidul Islam, Shakil Mahmud Olee, Md Tahmidul Alam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/abstract/document/9026493" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A High Data Rate Swing Enhanced CMOS Pulse Generator with an Overhead Reducing Technique</div><div class="a">Md. Tahmidul Alam, Shakil Mahmud Olee, <b>Md. Tasnimul Hasan</b>, Md. Zahidul Islam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/document/9026547" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">WiSPNET 2019</div><div><div class="t">A Cyber-Secured MQTT Based Offline Automation System</div><div class="a">Nahian Ibn Hasan, <b>Md Tasnimul Hasan</b>, Nazmul Haque Turja, Rishad Raiyan, Shuvagata Saha, Md Farhad Hossain</div><div class="x">Intl. Conf. on Wireless Communications, Signal Processing and Networking · <a href="https://ieeexplore.ieee.org/document/9032743" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+    </ul>
+    <h3 class="small" style="margin-top:36px">Datasets</h3>
+    <ul class="list">
+      <li><b>EK-Instance</b>: benchmark of 1,500+ object instances built on EPIC-KITCHENS for instance identification in dynamic scenes.</li>
+      <li><b>Egonomaly</b>: anomalies in daily life from an egocentric view (gait and hand-object interaction), including lab-recorded and Ego4D-mined subsets.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Technical skills</h2></div>
+    <p class="sec-sub">The tools I use day to day, grouped by where they sit in a perception stack.</p>
+    <div class="skills">
+      <div class="sk"><h4>Computer vision</h4><div class="chips"><span class="chip">Object detection</span><span class="chip">Instance segmentation</span><span class="chip">Multi-object tracking</span><span class="chip">Pose estimation</span><span class="chip">Video understanding</span><span class="chip">Anomaly detection</span><span class="chip">3D point clouds</span></div></div>
+      <div class="sk"><h4>Models</h4><div class="chips"><span class="chip">YOLO</span><span class="chip">RF-DETR</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">Mask R-CNN</span><span class="chip">Mask2Former</span><span class="chip">MaskDINO</span><span class="chip">SAM / SAM 2</span><span class="chip">DGCNN</span><span class="chip">Point Transformer</span></div></div>
+      <div class="sk"><h4>Foundation models</h4><div class="chips"><span class="chip">Qwen-VL / Qwen3-VL</span><span class="chip">LLMs / VLMs</span><span class="chip">RAG</span><span class="chip">Stable Diffusion</span><span class="chip">ControlNet</span><span class="chip">Transformers</span><span class="chip">Local GPU inference</span></div></div>
+      <div class="sk"><h4>Deep learning</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">Open3D-ML</span><span class="chip">Temporal / video models</span><span class="chip">GANs</span><span class="chip">Semi-supervised learning</span><span class="chip">Diffusion models</span></div></div>
+      <div class="sk"><h4>Robotics &amp; systems</h4><div class="chips"><span class="chip">ROS 2</span><span class="chip">MCAP</span><span class="chip">Multi-camera sync</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">FPGA</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
+      <div class="sk"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">MATLAB</span><span class="chip">Verilog</span><span class="chip">Assembly</span><span class="chip">OpenCV</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Let's build perception that works in the real world.</h2>
     <p>Open to Computer Vision, Perception and AI Engineer roles in robotics and multimodal AI.<br>Based in Tokyo.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:muhammadtasnimulhasan@gmail.com">✉ Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/md-tasnimul-hasan/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Md-Hasan-152" target="_blank" rel="noopener">ResearchGate</a>
-      <a class="btn" href="https://sites.google.com/view/md-tasnimul-hasan/home" target="_blank" rel="noopener">Academic site</a>
-    </div>
   </div>
 </section>
 
@@ -675,7 +671,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 document.getElementById('yr').textContent = new Date().getFullYear();
 // project filters
 const btns = document.querySelectorAll('.filters button');
-const cards = document.querySelectorAll('.proj[data-cat]');
+const cards = document.querySelectorAll('.proj[data-cat], .proj-group[data-cat]');
 btns.forEach(b => b.addEventListener('click', () => {
   btns.forEach(x => x.classList.toggle('on', x === b));
   const f = b.dataset.f;
