@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Tasnimul Hasan · Computer Vision, Perception & AI Engineer</title>
+<meta name="description" content="Md Tasnimul Hasan: Computer Vision, Perception and AI Engineer in Tokyo. Robot perception, vision-language models, video understanding and 3D vision. FingerVision, Sony CSL, The University of Tokyo.">
+<meta property="og:title" content="Md Tasnimul Hasan · Computer Vision, Perception & AI Engineer">
+<meta property="og:description" content="Robot perception, vision-language models, egocentric video understanding and 3D vision. Tokyo, Japan.">
+<meta property="og:image" content="assets/img/kitchen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1c; --bg2:#0f1628; --card:#121a2e; --line:#1f2a44;
+  --text:#e6ebf5; --muted:#93a0bb; --dim:#6b7895;
+  --accent:#22d3ee; --accent2:#a3e635; --warn:#f59e0b;
+  --radius:14px; --max:1140px;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,15,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+.brand span{color:var(--accent);font-family:var(--mono);font-weight:500}
+.navlinks{display:flex;gap:22px;font-size:14px}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--text);text-decoration:none}
+@media(max-width:820px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px;background:
+  radial-gradient(800px 400px at 85% 10%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(600px 300px at 0% 90%,rgba(163,230,53,.06),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-grid>*,.proj>*,.grid2>*,.focus>*,.skills>*{min-width:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.role{font-family:var(--mono);font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--bg2)}
+.role b{color:var(--accent2);font-weight:500}
+.lead{color:var(--muted);font-size:17.5px;max-width:600px}
+.lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14.5px;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--card);transition:.15s}
+.btn:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#04121a;border-color:var(--accent)}
+.btn svg{width:16px;height:16px}
+.loc{margin-top:18px;font-size:14px;color:var(--dim)}
+
+/* detection frame visual */
+.detect{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000}
+.detect img{width:100%;aspect-ratio:4/3.2;object-fit:cover;opacity:.92}
+.detect .corner{position:absolute;width:22px;height:22px;border:2px solid var(--accent2)}
+.detect .tl{top:10px;left:10px;border-right:none;border-bottom:none}
+.detect .tr{top:10px;right:10px;border-left:none;border-bottom:none}
+.detect .bl{bottom:10px;left:10px;border-right:none;border-top:none}
+.detect .br{bottom:10px;right:10px;border-left:none;border-top:none}
+.detect .hud{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:var(--mono);font-size:12px;color:#cfe;display:flex;justify-content:space-between}
+.detect .hud i{font-style:normal;color:var(--accent2)}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7;animation:scan 4.5s linear infinite}
+@keyframes scan{0%{top:0}100%{top:100%}}
+@media (prefers-reduced-motion:reduce){.scan{display:none}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:48px}
+.stat{background:var(--bg2);padding:20px 22px}
+.stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat .n em{font-style:normal;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:13.5px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.logos{margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 18px}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.sec-head .idx{font-family:var(--mono);color:var(--accent);font-size:14px}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
+.sec-sub{color:var(--muted);max-width:720px;margin-bottom:36px}
+
+/* focus */
+.focus{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.focus{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.focus{grid-template-columns:1fr}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.fcard .ic{font-family:var(--mono);font-size:12px;color:var(--accent2);margin-bottom:10px}
+.fcard h3{font-size:17px;margin-bottom:8px}
+.fcard p{color:var(--muted);font-size:14.5px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:500 13.5px var(--mono);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer}
+.filters button.on{background:var(--accent);color:#04121a;border-color:var(--accent)}
+
+/* project cards */
+.projects{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.proj.flip{grid-template-columns:1.05fr .95fr}
+.proj.flip .media{order:2}
+@media(max-width:900px){.proj,.proj.flip{grid-template-columns:1fr}.proj.flip .media{order:0}}
+.proj .media{background:#05080f;display:flex;align-items:center;justify-content:center;min-height:240px;position:relative}
+.proj .media > img{width:100%;height:100%;object-fit:cover}
+.proj .media.contain > img{object-fit:contain;padding:14px}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px;width:100%}
+.triptych figure{margin:0}
+.triptych img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.triptych figcaption{font:12px var(--mono);color:var(--muted);text-align:center;margin-top:6px}
+.proj .body{padding:26px 28px}
+.meta{font:12.5px var(--mono);color:var(--accent);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.meta .badge{color:var(--accent2)}
+.proj h3{font-size:21px;letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
+.proj .tag{color:var(--muted);font-size:15px;margin-bottom:16px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:16px}
+.pipe span{font:12px var(--mono);padding:4px 9px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--text)}
+.pipe i{color:var(--dim);font-style:normal;font-size:12px}
+.proj ul{padding-left:18px;color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.proj li{margin-bottom:5px}
+.proj li strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:12px var(--mono);padding:3px 9px;border-radius:999px;background:rgba(34,211,238,.08);color:#9be8f5;border:1px solid rgba(34,211,238,.2)}
+.proj.hide{display:none}
+.links{margin-top:14px;font-size:14px;display:flex;gap:16px}
+
+/* compact cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:30px!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font:11px/18px var(--mono);text-align:center;color:var(--accent)}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:32px}
+.job::before{content:"";position:absolute;left:-28px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job.now::before{background:var(--accent)}
+.job h3{font-size:19px}
+.job .where{font:13px var(--mono);color:var(--accent);margin:2px 0 8px}
+.job ul{padding-left:18px;color:var(--muted);font-size:15px}
+.job li{margin-bottom:4px}
+
+/* publications */
+.pubs{list-style:none}
+.pub{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.pub{grid-template-columns:1fr;gap:4px}}
+.pub .venue{font:600 13px var(--mono);color:var(--accent2)}
+.pub .t{font-weight:600}
+.pub .a{color:var(--muted);font-size:14.5px}
+.pub .a b{color:var(--text);font-weight:600}
+.pub .x{font-size:13.5px;margin-top:3px}
+.award{color:var(--warn);font:12.5px var(--mono)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.sk h4{font:600 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+
+/* edu */
+.edu{display:grid;gap:14px}
+.edu-item{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.edu-item h4{font-size:16.5px}
+.edu-item p{color:var(--muted);font-size:14.5px}
+.edu-item .g{font:13px var(--mono);color:var(--accent2);white-space:nowrap}
+@media(max-width:600px){.edu-item{flex-direction:column}}
+.list{list-style:none}
+.list li{padding:9px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:15px}
+.list li b{color:var(--text);font-weight:600}
+h3.small{font-size:17px;margin-bottom:10px}
+
+/* contact */
+.contact{text-align:center;padding:90px 0;background:radial-gradient(600px 260px at 50% 0%,rgba(34,211,238,.10),transparent 70%)}
+.contact h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 26px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:13px;text-align:center}
+
+/* lightbox */
+.zoom{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-height:92vh;max-width:94vw;border-radius:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Md Tasnimul Hasan <span>/ cv·perception·ai</span></a>
+    <div class="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Portfolio · Tokyo, Japan</div>
+      <h1>Md Tasnimul Hasan</h1>
+      <div class="roles">
+        <span class="role"><b>▸</b> Computer Vision Engineer</span>
+        <span class="role"><b>▸</b> Perception Engineer</span>
+        <span class="role"><b>▸</b> AI Engineer</span>
+      </div>
+      <p class="lead">I build perception systems that let robots <strong>see, understand and act</strong>: detection, instance segmentation, tracking and vision-language models running on production kitchen and food-handling robots. <strong>5+ years</strong> across FingerVision, Sony CSL, Incubit and the UT-Vision Lab at The University of Tokyo, with research in egocentric video understanding published at <strong>BMVC</strong>, <strong>EPIC@CVPR</strong> and <strong>MIRU</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="assets/CV_Md_Tasnimul_Hasan.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/md-tasnimul-hasan/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Scholar</a>
+      </div>
+      <div class="loc mono">✉ <a href="mailto:muhammadtasnimulhasan@gmail.com">muhammadtasnimulhasan@gmail.com</a></div>
+    </div>
+    <div class="detect">
+      <img src="assets/img/kitchen.jpg" alt="Kitchen robot holding a bowl, with the bowl highlighted by an instance segmentation mask">
+      <div class="scan"></div>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="hud"><span>kitchen_robot · <i>instance_seg</i></span><span>FingerVision</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">5<em>+</em></div><div class="l">years in AI &amp; computer vision</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">projects: industry, research, classical CV</div></div>
+      <div class="stat"><div class="n">9</div><div class="l">publications incl. BMVC, EPIC@CVPR, MIRU</div></div>
+      <div class="stat"><div class="n">4.00</div><div class="l">MSc CGPA, The University of Tokyo</div></div>
+    </div>
+    <div class="logos"><span>FingerVision</span>·<span>Sony CSL</span>·<span>Incubit</span>·<span>UT-Vision Lab, The University of Tokyo</span>·<span>BUET</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- FOCUS -->
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">01</span><h2>What I work on</h2></div>
+    <p class="sec-sub">From camera frames to robot actions: I design the data, models and deployment around a perception problem, not just the model.</p>
+    <div class="focus">
+      <div class="fcard"><div class="ic">[ robot perception ]</div><h3>Detection, segmentation &amp; tracking</h3><p>Real-time YOLO, DETR-family and Mask2Former/MaskDINO pipelines feeding robot motion planning on ROS 2.</p></div>
+      <div class="fcard"><div class="ic">[ vision-language ]</div><h3>VLMs for robotics</h3><p>Qwen-VL / Qwen3-VL for scene understanding, instruction following and grounded captioning of teleoperation data.</p></div>
+      <div class="fcard"><div class="ic">[ video understanding ]</div><h3>Egocentric video</h3><p>Hand-object contact, interaction anomalies, object instance identification and week-long temporal grounding.</p></div>
+      <div class="fcard"><div class="ic">[ data engines ]</div><h3>Datasets &amp; auto-labelling</h3><p>SAM / SAM 2 annotation pipelines and benchmarks such as EK-Instance (1,500+ instances) and Egonomaly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">02</span><h2>Selected projects</h2></div>
+    <p class="sec-sub">Production work at FingerVision, Sony CSL and Incubit; research at the Y. Sato Laboratory (UT-Vision); and classical image processing from BUET.</p>
+
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="perception">Robot perception</button>
+      <button data-f="vlm">VLM / LLM</button>
+      <button data-f="research">Research</button>
+      <button data-f="3d">3D vision</button>
+      <button data-f="classic">Classical CV</button>
+    </div>
+
+    <div class="projects">
+
+      <!-- Kitchen robotics -->
+      <article class="proj" data-cat="perception">
+        <div class="media contain"><img class="zoom" src="assets/img/kitchen.jpg" alt="Kitchen robot with segmented bowl" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>FingerVision Inc. · CV / AI Engineer</span><span class="badge">● production</span></div>
+          <h3>Kitchen Robotics Perception</h3>
+          <p class="tag">End-to-end perception that turns camera frames into information a kitchen robot can act on.</p>
+          <div class="pipe"><span>camera frames</span><i>→</i><span>detect &amp; segment</span><i>→</i><span>multi-object tracking</span><i>→</i><span>motion planning</span></div>
+          <ul>
+            <li>Designed, built and <strong>deployed</strong> the perception pipeline for a production kitchen robot.</li>
+            <li>Covered object detection, instance segmentation, multi-object tracking and robot motion planning.</li>
+            <li>Benchmarked and optimised detectors and segmenters for <strong>real-time</strong> robot perception.</li>
+            <li>Worked with robotics engineers to turn model outputs into actionable robot control.</li>
+          </ul>
+          <div class="chips"><span class="chip">YOLO</span><span class="chip">Mask R-CNN</span><span class="chip">Mask2Former</span><span class="chip">MaskDINO</span><span class="chip">RF-DETR</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">SAM 2</span><span class="chip">ROS 2</span></div>
+        </div>
+      </article>
+
+      <!-- Food analysis -->
+      <article class="proj flip" data-cat="perception vlm">
+        <div class="media"><img class="zoom" src="assets/img/food.jpg" alt="FingerVision gripper picking fried chicken from a tray" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>FingerVision Inc. · CV / AI Engineer</span><span class="badge">● production</span></div>
+          <h3>Food Analysis &amp; Automated Data Engine</h3>
+          <p class="tag">A perception system for food handling, backed by an automated annotation engine for fast dataset building.</p>
+          <div class="pipe"><span>raw images</span><i>→</i><span>SAM / SAM 2 auto-labels</span><i>→</i><span>train &amp; benchmark</span><i>→</i><span>real-time deploy</span></div>
+          <ul>
+            <li>Designed and deployed an end-to-end perception system for food analysis.</li>
+            <li>Built custom training datasets with an <strong>automated annotation pipeline</strong> using SAM and SAM 2.</li>
+            <li>Benchmarked YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR, D-FINE and Qwen-VL.</li>
+            <li>Optimised the chosen models for real-time inference.</li>
+          </ul>
+          <div class="chips"><span class="chip">Instance segmentation</span><span class="chip">SAM</span><span class="chip">SAM 2</span><span class="chip">Qwen-VL</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">ROS 2</span></div>
+        </div>
+      </article>
+
+      <!-- Teleop -->
+      <article class="proj" data-cat="vlm perception">
+        <div class="media"><img class="zoom" src="assets/img/teleop.jpg" alt="Bimanual teleoperation setup with multiple cameras" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>FingerVision Inc. · CV / AI Engineer</span><span class="badge">● robot learning data</span></div>
+          <h3>Teleoperation Data Captioning &amp; Verification</h3>
+          <p class="tag">Turning multi-camera robot demonstrations into time-aligned descriptions, checked against sensor data.</p>
+          <div class="pipe"><span>GELLO teleop · ROS 2 MCAP</span><i>→</i><span>sync 9 cameras</span><i>→</i><span>Qwen3-VL captions</span><i>→</i><span>verify vs. sensors</span></div>
+          <ul>
+            <li>Built tools to read bimanual teleoperation episodes: <strong>9 camera streams</strong>, joints and leader-arm commands.</li>
+            <li>Synchronised all streams on capture time; reported jitter, dropped frames and latency.</li>
+            <li>Generated per-camera and fused episode descriptions with <strong>Qwen3-VL</strong>, grounded in the robot state log.</li>
+            <li>Scored blind vs. data-grounded grasp answers to catch false grasps (precision, recall, false-grasp rate).</li>
+          </ul>
+          <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">ROS 2</span><span class="chip">MCAP</span><span class="chip">Multi-camera sync</span><span class="chip">Tactile sensing</span></div>
+        </div>
+      </article>
+
+      <!-- Point cloud -->
+      <article class="proj flip" data-cat="3d">
+        <div class="media contain"><img class="zoom" src="assets/img/pointcloud.jpg" alt="3D point cloud segmentation results" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>Incubit Inc. · Deep Learning Engineering Intern</span><span class="badge">● 6 months</span></div>
+          <h3>3D Point Cloud Segmentation &amp; Classification</h3>
+          <p class="tag">Implemented and benchmarked three point-cloud architectures side by side.</p>
+          <div class="pipe"><span>3D scans</span><i>→</i><span>Open3D-ML pipeline</span><i>→</i><span>DGCNN · Point Transformer · SPUNet</span><i>→</i><span>comparison</span></div>
+          <ul>
+            <li>Implemented DGCNN, Point Transformer and SPUNet in PyTorch with Open3D-ML.</li>
+            <li>Trained each model for 3D segmentation and classification.</li>
+            <li>Benchmarked the three architectures under the same setup and compared results.</li>
+          </ul>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">Open3D-ML</span><span class="chip">DGCNN</span><span class="chip">Point Transformer</span><span class="chip">SPU-Net</span></div>
+        </div>
+      </article>
+
+      <!-- Week-long grounding -->
+      <article class="proj" data-cat="research vlm">
+        <div class="media">
+          <div class="triptych">
+            <figure><img class="zoom" src="assets/img/ego-day1.png" alt="Day 1 look-alike frame" loading="lazy"><figcaption>Day 1 · look-alike</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/ego-day7.png" alt="Day 7 look-alike frame" loading="lazy"><figcaption>Day 7 · look-alike</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/ego-day3.jpg" alt="Day 3 matching frame" loading="lazy"><figcaption>Day 3 · match ✓</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UT-Vision Lab, The University of Tokyo</span><span class="badge">● ongoing research 2026</span></div>
+          <h3>Week-Long Egocentric Video Grounding</h3>
+          <p class="tag">Find the few seconds a text query describes in one person's whole week of first-person video.</p>
+          <div class="pipe"><span>EgoLife: a week of video</span><i>→</i><span>GPT-4o candidate selection</span><i>→</i><span>Qwen3-VL coarse-to-fine</span><i>→</i><span>(day, start, end)</span></div>
+          <ul>
+            <li>Defined a new task: <strong>temporal grounding over a full week</strong> of egocentric video.</li>
+            <li>Built a dataset of <strong>1,009 human-checked queries</strong> over 6 people × 7 days.</li>
+            <li>Proposed a training-free, coarse-to-fine baseline with Qwen3-VL (re-ranking at nested time scales).</li>
+          </ul>
+          <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">GPT-4o</span><span class="chip">Temporal grounding</span><span class="chip">Long video</span></div>
+        </div>
+      </article>
+
+      <!-- Assembly -->
+      <article class="proj flip" data-cat="research">
+        <div class="media">
+          <div class="triptych">
+            <figure><img class="zoom" src="assets/img/assembly-frame.png" alt="Video frame of furniture assembly" loading="lazy"><figcaption>Frame</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/assembly-diagram.png" alt="IKEA step diagram" loading="lazy"><figcaption>Step diagram</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/assembly-pred.png" alt="Predicted assembly region mask" loading="lazy"><figcaption>Prediction</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UT-Vision Lab · Hasan, Sato</span><span class="badge">● MIRU 2026 · first author</span></div>
+          <h3>Assembly Region Segmentation from Video and Step Diagram</h3>
+          <p class="tag">New task: segment where assembly happens in a video, using the IKEA step diagram as the query.</p>
+          <div class="pipe"><span>frame + diagram</span><i>→</i><span>SD + ControlNet features</span><i>→</i><span>UNet mask</span><i>→</i><span>temporal transformer + SAM</span></div>
+          <ul>
+            <li>Introduced the <strong>assembly region segmentation</strong> task.</li>
+            <li>Built a two-stage framework: diffusion features, then temporal refinement.</li>
+            <li>Beat the Sketch2Seg baseline at every stage on IKEA Video Manuals.</li>
+          </ul>
+          <div class="chips"><span class="chip">Stable Diffusion</span><span class="chip">ControlNet</span><span class="chip">Temporal Transformer</span><span class="chip">SAM</span><span class="chip">GPT-4</span></div>
+        </div>
+      </article>
+
+      <!-- Anomaly -->
+      <article class="proj" data-cat="research">
+        <div class="media contain"><img class="zoom" src="assets/img/anomaly.jpg" alt="Examples of hand-object interaction anomalies" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>UT-Vision Lab · MSc thesis</span><span class="badge">● 2024</span></div>
+          <h3>Hand-Object Interaction Anomaly Detection in Egocentric Video</h3>
+          <p class="tag">A new task and two new datasets for spotting drops, slips and other mishaps from a head-mounted camera.</p>
+          <div class="pipe"><span>egocentric video</span><i>→</i><span>RAFT optical flow</span><i>→</i><span>GAN reconstructor</span><i>→</i><span>per-frame anomaly score</span></div>
+          <ul>
+            <li>Proposed the hand-object interaction anomaly detection task.</li>
+            <li>Built two benchmarks (part of the <strong>Egonomaly</strong> dataset): one recorded in the lab, one mined from Ego4D.</li>
+            <li>Developed an <strong>unsupervised</strong> GAN-based framework trained on normal interactions only; optical-flow reconstruction outperformed RGB.</li>
+          </ul>
+          <div class="chips"><span class="chip">GAN</span><span class="chip">RAFT</span><span class="chip">Ego4D</span><span class="chip">Anomaly detection</span><span class="chip">ROC-AUC</span></div>
+        </div>
+      </article>
+
+      <!-- EK-Instance -->
+      <article class="proj flip" data-cat="research">
+        <div class="media contain"><img class="zoom" src="assets/img/ekinstance.jpg" alt="Examples of object instances from EPIC-KITCHENS" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>UT-Vision Lab · Yagi, Hasan, Sato</span><span class="badge">● EPIC@CVPR 2022 · MIRU 2022</span></div>
+          <h3>Object Instance Identification in Dynamic Environments</h3>
+          <p class="tag">A benchmark for recognising the same object instance while people pick it up, move it and use it.</p>
+          <div class="pipe"><span>EPIC-KITCHENS</span><i>→</i><span>instance annotation</span><i>→</i><span>EK-Instance</span><i>→</i><span>identification</span></div>
+          <ul>
+            <li>Developed <strong>EK-Instance</strong>: 1,500+ object instances from EPIC-KITCHENS.</li>
+            <li>Targets identification in dynamic scenes with human-object interaction.</li>
+            <li>Extended abstract at the joint Ego4D + EPIC workshop (CVPR 2022); poster at MIRU 2022.</li>
+          </ul>
+          <div class="chips"><span class="chip">Dataset</span><span class="chip">Instance re-identification</span><span class="chip">EPIC-KITCHENS</span></div>
+          <div class="links"><a href="https://arxiv.org/abs/2206.05319" target="_blank" rel="noopener">arXiv ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Contact -->
+      <article class="proj" data-cat="research">
+        <div class="media contain"><img class="zoom" src="assets/img/contact.jpg" alt="Hand-object contact prediction examples" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>UT-Vision Lab · Yagi, Hasan, Sato</span><span class="badge">● BMVC 2021 · MIRU 2021 award</span></div>
+          <h3>Hand-Object Contact Prediction in Egocentric Video</h3>
+          <p class="tag">Semi-supervised contact prediction that learns from cheap pseudo-labels and a few trusted annotations.</p>
+          <div class="pipe"><span>egocentric video</span><i>→</i><span>motion pseudo-labels</span><i>→</i><span>guided progressive label correction</span><i>→</i><span>contact / no contact</span></div>
+          <ul>
+            <li>Developed a video-based, semi-supervised hand-object contact prediction framework.</li>
+            <li>Generated training labels with motion-based pseudo-labelling; improved them with gPLC.</li>
+            <li>Published at <strong>BMVC 2021</strong>; <strong>MIRU 2021 Interactive Presentation Award</strong>.</li>
+          </ul>
+          <div class="chips"><span class="chip">Semi-supervised</span><span class="chip">Noisy labels</span><span class="chip">Video models</span></div>
+          <div class="links"><a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Fire robot -->
+      <article class="proj flip" data-cat="classic perception">
+        <div class="media">
+          <div class="triptych">
+            <figure><img class="zoom" src="assets/img/fire-robot.jpg" alt="Fire-fighting robot" loading="lazy"><figcaption>The robot</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/fire-input.png" alt="Input frame with flame" loading="lazy"><figcaption>Input frame</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/fire-mask.png" alt="Detected flame pixels" loading="lazy"><figcaption>Flame pixels</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>BUET, Dept. of EEE</span><span class="badge">● IEEE TENSYMP 2019</span></div>
+          <h3>Autonomous Fire-Fighting Robot Based on Image Processing</h3>
+          <p class="tag">A low-cost robot that finds fire with a webcam, drives to it and puts it out, using classical vision only.</p>
+          <div class="pipe"><span>180° camera sweep</span><i>→</i><span>HSV mask</span><i>→</i><span>Otsu + morphology</span><i>→</i><span>flicker check</span><i>→</i><span>drive &amp; spray</span></div>
+          <ul>
+            <li>Built a fire detector from HSV colour rules, Otsu thresholding and morphology.</li>
+            <li>Used flame flicker between frames to reject still, fire-coloured objects.</li>
+            <li><strong>93.89% accuracy</strong> on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
+            <li>Raspberry Pi 3 for vision; Arduino for motors, sonar, IR sensor and extinguisher arm.</li>
+          </ul>
+          <div class="chips"><span class="chip">OpenCV</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">Sensor fusion</span></div>
+          <div class="links"><a href="https://ieeexplore.ieee.org/document/8971157" target="_blank" rel="noopener">IEEE Xplore ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Blood group -->
+      <article class="proj" data-cat="classic">
+        <div class="media">
+          <div class="triptych">
+            <figure><img class="zoom" src="assets/img/blood-drop.jpg" alt="Blood slide drop" loading="lazy"><figcaption>Slide drop</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/blood-thresh.png" alt="Thresholded drop" loading="lazy"><figcaption>Thresholded</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/blood-clumps.png" alt="Detected clumps" loading="lazy"><figcaption>Clumps</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>BUET, Dept. of EEE</span><span class="badge">● undergrad project</span></div>
+          <h3>ABO Blood Group Classification Based on Image Processing</h3>
+          <p class="tag">Reads photos of blood slide tests and decides the blood group automatically, without a lab technician.</p>
+          <div class="pipe"><span>slide image</span><i>→</i><span>Otsu + adaptive threshold</span><i>→</i><span>morphology, Canny, contours</span><i>→</i><span>ABO / Rh</span></div>
+          <ul>
+            <li>Built an OpenCV pipeline on real samples from Dhaka Medical College Hospital.</li>
+            <li>Combined Otsu and adaptive mean thresholding so all four agglutination patterns are segmented.</li>
+            <li>Decided agglutination by blood-area ratio and clump count across all drops.</li>
+          </ul>
+          <div class="chips"><span class="chip">OpenCV</span><span class="chip">Thresholding</span><span class="chip">Contours</span><span class="chip">Medical imaging</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Sony CSL compact -->
+    <h3 class="small" style="margin:44px 0 16px">LLM / RAG work · Sony CSL</h3>
+    <div class="grid2">
+      <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+        <div class="body">
+          <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+          <h3>Greenwashing Detection</h3>
+          <p class="tag">LLMs with retrieval-augmented generation to assess ESG claims in financial documents.</p>
+          <ul class="steps">
+            <li>Parse sustainability and annual reports into short passages.</li>
+            <li>Embed each chunk and store it in a vector index.</li>
+            <li>Retrieve the top-k evidence passages for each ESG claim.</li>
+            <li>An LLM reads claim + evidence and judges whether it is supported or likely greenwashing, citing its sources.</li>
+          </ul>
+          <div class="chips"><span class="chip">LLM fine-tuning</span><span class="chip">RAG</span><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
+        </div>
+      </article>
+      <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+        <div class="body">
+          <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+          <h3>Remittance Anomaly Detection</h3>
+          <p class="tag">Deep learning and LLMs to find unusual money transfers in confidential financial data.</p>
+          <ul class="steps">
+            <li>Remittance records: amount, countries, timing, sender / receiver history.</li>
+            <li>An anomaly model learns normal patterns and scores each transfer.</li>
+            <li>For high-score transfers, RAG pulls related past cases and reference knowledge.</li>
+            <li>An LLM confirms the anomaly and explains why, for analysts.</li>
+          </ul>
+          <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">PyTorch</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">03</span><h2>Experience</h2></div>
+    <p class="sec-sub">Industry roles in Tokyo, alongside graduate research at The University of Tokyo.</p>
+    <div class="timeline">
+      <div class="job now">
+        <h3>Computer Vision / AI Engineer</h3>
+        <div class="where">FingerVision Inc., Tokyo · current · 3 years</div>
+        <ul>
+          <li>Leveraged Vision-Language Models so robots can understand visual scenes, follow natural-language instructions and acquire physical skills from human demonstrations and teleoperation.</li>
+          <li>Developed and deployed end-to-end perception for kitchen robotics and food analysis: detection, instance segmentation, multi-object tracking, anomaly detection and robot motion planning.</li>
+          <li>Optimised and benchmarked Qwen-VL, YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR and D-FINE; built custom datasets and SAM / SAM 2 auto-annotation pipelines.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Research Assistant (AI)</h3>
+        <div class="where">Sony Computer Science Laboratories, Tokyo · 2 years</div>
+        <ul>
+          <li>Built AI solutions for greenwashing detection and remittance anomaly detection.</li>
+          <li>Applied and fine-tuned LLMs with RAG pipelines for document analysis, knowledge retrieval and anomaly detection on proprietary financial data.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Deep Learning Engineering Intern</h3>
+        <div class="where">Incubit Inc., Tokyo · 6 months</div>
+        <ul>
+          <li>Implemented and benchmarked DGCNN, Point Transformer and SPU-Net for 3D point cloud segmentation and classification with PyTorch and Open3D-ML.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Student Researcher</h3>
+        <div class="where">Y. Sato Laboratory (UT-Vision), The University of Tokyo</div>
+        <ul>
+          <li>Egocentric video understanding: hand-object contact (BMVC 2021), object instance identification (EPIC@CVPR 2022), interaction anomaly detection (MSc thesis 2024), assembly region segmentation (MIRU 2026) and week-long video grounding (2026).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">04</span><h2>Publications</h2></div>
+    <p class="sec-sub">Full list also on <a href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Md-Hasan-152" target="_blank" rel="noopener">ResearchGate</a>.</p>
+    <ul class="pubs">
+      <li class="pub"><div class="venue">MIRU 2026</div><div><div class="t">Assembly Region Segmentation from Video and Assembly Step Diagram</div><div class="a"><b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">The 29th Meeting on Image Recognition and Understanding</div></div></li>
+      <li class="pub"><div class="venue">EPIC@CVPR 2022</div><div><div class="t">Object Instance Identification in Dynamic Environments</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">Joint 1st Ego4D and 10th EPIC Workshop, extended abstract · <a href="https://arxiv.org/abs/2206.05319" target="_blank" rel="noopener">arXiv</a></div></div></li>
+      <li class="pub"><div class="venue">MIRU 2022</div><div><div class="t">Object Instance Identification in Dynamic Environment</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">25th Symposium on Image Recognition and Understanding, poster</div></div></li>
+      <li class="pub"><div class="venue">BMVC 2021</div><div><div class="t">Hand-Object Contact Prediction via Motion-Based Pseudo-Labeling and Guided Progressive Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">British Machine Vision Conference · <a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv</a></div></div></li>
+      <li class="pub"><div class="venue">MIRU 2021</div><div><div class="t">Hand-Object Contact Judgment from Video Based on Guided Sequential Label Correction</div><div class="a">Takuma Yagi, <b>Md. Tasnimul Hasan</b>, Yoichi Sato</div><div class="x">24th Symposium on Image Recognition and Understanding · <span class="award">★ Interactive Presentation Award</span></div></div></li>
+      <li class="pub"><div class="venue">TENSYMP 2019</div><div><div class="t">Autonomous Fire Fighter Robot Based on Image Processing</div><div class="a">AQM Sazzad Sayyed, <b>Md Tasnimul Hasan</b>, Shakib Mahmood, Abdul Rakib Hossain</div><div class="x">IEEE Region 10 Symposium · <a href="https://ieeexplore.ieee.org/document/8971157" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A Highly Linear CMOS Amplifier at 5.8 GHz Bolstered with Active Post-distortion for Wireless Applications</div><div class="a"><b>Md Tasnimul Hasan</b>, Md Zahidul Islam, Shakil Mahmud Olee, Md Tahmidul Alam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/abstract/document/9026493" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">APCC 2019</div><div><div class="t">A High Data Rate Swing Enhanced CMOS Pulse Generator with an Overhead Reducing Technique</div><div class="a">Md. Tahmidul Alam, Shakil Mahmud Olee, <b>Md. Tasnimul Hasan</b>, Md. Zahidul Islam, Apratim Roy</div><div class="x">25th Asia-Pacific Conference on Communications · <a href="https://ieeexplore.ieee.org/document/9026547" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+      <li class="pub"><div class="venue">WiSPNET 2019</div><div><div class="t">A Cyber-Secured MQTT Based Offline Automation System</div><div class="a">Nahian Ibn Hasan, <b>Md Tasnimul Hasan</b>, Nazmul Haque Turja, Rishad Raiyan, Shuvagata Saha, Md Farhad Hossain</div><div class="x">Intl. Conf. on Wireless Communications, Signal Processing and Networking · <a href="https://ieeexplore.ieee.org/document/9032743" target="_blank" rel="noopener">IEEE Xplore</a></div></div></li>
+    </ul>
+    <h3 class="small" style="margin-top:36px">Datasets</h3>
+    <ul class="list">
+      <li><b>EK-Instance</b>: benchmark of 1,500+ object instances built on EPIC-KITCHENS for instance identification in dynamic scenes.</li>
+      <li><b>Egonomaly</b>: anomalies in daily life from an egocentric view (gait and hand-object interaction), including lab-recorded and Ego4D-mined subsets.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">05</span><h2>Technical skills</h2></div>
+    <p class="sec-sub">The tools I use day to day, grouped by where they sit in a perception stack.</p>
+    <div class="skills">
+      <div class="sk"><h4>Computer vision</h4><div class="chips"><span class="chip">Object detection</span><span class="chip">Instance segmentation</span><span class="chip">Multi-object tracking</span><span class="chip">Pose estimation</span><span class="chip">Video understanding</span><span class="chip">Anomaly detection</span><span class="chip">3D point clouds</span></div></div>
+      <div class="sk"><h4>Models</h4><div class="chips"><span class="chip">YOLO</span><span class="chip">RF-DETR</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">Mask R-CNN</span><span class="chip">Mask2Former</span><span class="chip">MaskDINO</span><span class="chip">SAM / SAM 2</span><span class="chip">DGCNN</span><span class="chip">Point Transformer</span></div></div>
+      <div class="sk"><h4>Foundation models</h4><div class="chips"><span class="chip">Qwen-VL / Qwen3-VL</span><span class="chip">LLMs / VLMs</span><span class="chip">RAG</span><span class="chip">Stable Diffusion</span><span class="chip">ControlNet</span><span class="chip">Transformers</span><span class="chip">Local GPU inference</span></div></div>
+      <div class="sk"><h4>Deep learning</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">Open3D-ML</span><span class="chip">Temporal / video models</span><span class="chip">GANs</span><span class="chip">Semi-supervised learning</span><span class="chip">Diffusion models</span></div></div>
+      <div class="sk"><h4>Robotics &amp; systems</h4><div class="chips"><span class="chip">ROS 2</span><span class="chip">MCAP</span><span class="chip">Multi-camera sync</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">FPGA</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
+      <div class="sk"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">MATLAB</span><span class="chip">Verilog</span><span class="chip">Assembly</span><span class="chip">OpenCV</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">06</span><h2>Education &amp; recognition</h2></div>
+    <p class="sec-sub">Trained in computer vision at The University of Tokyo, with an electrical engineering foundation from BUET.</p>
+    <div class="edu">
+      <div class="edu-item"><div><h4>Doctor of Philosophy (enrolled)</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo. Transitioning to an industry career in 2027.</p></div><div class="g">Y. Sato Lab</div></div>
+      <div class="edu-item"><div><h4>Master of Arts and Science</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo.</p></div><div class="g">CGPA 4.00 / 4.00</div></div>
+      <div class="edu-item"><div><h4>Graduate Research Student</h4><p>Graduate School of Information Science and Technology, The University of Tokyo.</p></div><div class="g">Y. Sato Lab</div></div>
+      <div class="edu-item"><div><h4>Bachelor of Science, Electrical &amp; Electronic Engineering</h4><p>Bangladesh University of Engineering and Technology (BUET), Dhaka.</p></div><div class="g">CGPA 3.79 / 4.00</div></div>
+    </div>
+
+    <div class="grid2" style="margin-top:36px">
+      <div>
+        <h3 class="small">Scholarships &amp; awards</h3>
+        <ul class="list">
+          <li><b>MEXT (Monbukagakusho) Scholarship</b>, Japanese Government</li>
+          <li><b>MIRU 2021 Interactive Presentation Award</b>, Japan</li>
+          <li><b>Dean's Merit List</b>, BUET</li>
+          <li><b>Undergraduate Admission Test Scholarship</b>, top positions in the entrance exam</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="small">Robotics activities</h3>
+        <ul class="list">
+          <li><b>Vice President</b>, BUET Robotics Society</li>
+          <li><b>2nd place</b>, International Robotics Challenge Final, IIT Bombay, India</li>
+          <li><b>1st place</b>, International Robotics Challenge, Bangladesh Round, BUET</li>
+          <li><b>1st place</b>, National Robotics Festival (ESAB), Bangladesh</li>
+          <li><b>1st place</b>, EEE Day robotics segment, Leading University, Sylhet</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin:28px 0 0;font-size:14.5px">Languages: English (TOEFL 108/120, IELTS 7.5/9.0) · Bengali (native) · Japanese (N4, in progress)</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build perception that works in the real world.</h2>
+    <p>Open to Computer Vision, Perception and AI Engineer roles in robotics and multimodal AI. Based in Tokyo.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:muhammadtasnimulhasan@gmail.com">✉ Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/md-tasnimul-hasan/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Md-Hasan-152" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="btn" href="https://sites.google.com/view/md-tasnimul-hasan/home" target="_blank" rel="noopener">Academic site</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© <span id="yr"></span> Md Tasnimul Hasan · Tokyo, Japan</footer>
+
+<div id="lb" aria-hidden="true"><img alt=""></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+// project filters
+const btns = document.querySelectorAll('.filters button');
+const cards = document.querySelectorAll('.proj[data-cat]');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  cards.forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.cat.split(' ').includes(f)));
+}));
+// lightbox
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.querySelectorAll('img.zoom').forEach(i => i.addEventListener('click', () => {
+  lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('open');
+}));
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
