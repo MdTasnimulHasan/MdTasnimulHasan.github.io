@@ -118,9 +118,9 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 /* project cards */
 .projects{display:grid;gap:22px}
 .proj{display:grid;grid-template-columns:.95fr 1.05fr;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.proj.flip{grid-template-columns:1.05fr .95fr}
-.proj.flip .media{order:2}
-@media(max-width:900px){.proj,.proj.flip{grid-template-columns:1fr}.proj.flip .media{order:0}}
+.proj:has(.media){grid-template-columns:1.05fr .95fr}
+.proj .media{order:2}
+@media(max-width:900px){.proj,.proj:has(.media){grid-template-columns:1fr}.proj .media{order:0}}
 .proj .media{background:#05080f;display:flex;align-items:center;justify-content:center;min-height:240px;position:relative}
 .proj .media > img{width:100%;height:100%;object-fit:cover}
 .proj .media.contain > img{object-fit:contain;padding:14px}
@@ -484,10 +484,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>BUET, Dept. of EEE</span><span class="badge">● IEEE TENSYMP 2019</span></div>
           <h3>Autonomous Fire-Fighting Robot Based on Image Processing</h3>
           <p class="tag">A low-cost robot that finds fire with a webcam, drives to it and puts it out, using classical vision only.</p>
-          <div class="pipe"><span>180° camera sweep</span><i>→</i><span>HSV mask</span><i>→</i><span>Otsu + morphology</span><i>→</i><span>flicker check</span><i>→</i><span>drive &amp; spray</span></div>
           <ul>
             <li>Built a fire detector from HSV colour rules, Otsu thresholding and morphology.</li>
-            <li>Used flame flicker between frames to reject still, fire-coloured objects.</li>
             <li><strong>93.89% accuracy</strong> on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
             <li>Raspberry Pi 3 for vision; Arduino for motors, sonar, IR sensor and extinguisher arm.</li>
           </ul>
@@ -509,11 +507,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>BUET, Dept. of EEE</span><span class="badge">● undergrad project</span></div>
           <h3>ABO Blood Group Classification Based on Image Processing</h3>
           <p class="tag">Reads photos of blood slide tests and decides the blood group automatically, without a lab technician.</p>
-          <div class="pipe"><span>slide image</span><i>→</i><span>Otsu + adaptive threshold</span><i>→</i><span>morphology, Canny, contours</span><i>→</i><span>ABO / Rh</span></div>
           <ul>
             <li>Built an OpenCV pipeline on real samples from Dhaka Medical College Hospital.</li>
-            <li>Combined Otsu and adaptive mean thresholding so all four agglutination patterns are segmented.</li>
-            <li>Decided agglutination by blood-area ratio and clump count across all drops.</li>
           </ul>
           <div class="chips"><span class="chip">OpenCV</span><span class="chip">Thresholding</span><span class="chip">Contours</span><span class="chip">Medical imaging</span></div>
         </div>
