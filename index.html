@@ -328,9 +328,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <h3>Kitchen Robotics Perception</h3>
           <p class="tag">End-to-end perception that turns camera frames into information a kitchen robot can act on.</p>
           <ul>
-            <li>Designed, built and <strong>deployed</strong> the perception pipeline for a production kitchen robot.</li>
+            <li>Designed, built and deployed the perception pipeline for a production kitchen robot.</li>
             <li>Covered object detection, instance segmentation, multi-object tracking and robot motion planning.</li>
-            <li>Benchmarked and optimised detectors and segmenters for <strong>real-time</strong> robot perception.</li>
+            <li>Benchmarked and optimised detectors and segmenters for real-time robot perception.</li>
             <li>Worked with robotics engineers to turn model outputs into actionable robot control.</li>
           </ul>
           <div class="chips"><span class="chip">YOLO</span><span class="chip">Mask R-CNN</span><span class="chip">Mask2Former</span><span class="chip">MaskDINO</span><span class="chip">RF-DETR</span><span class="chip">RT-DETR</span><span class="chip">D-FINE</span><span class="chip">SAM 2</span><span class="chip">ROS 2</span></div>
@@ -345,9 +345,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <h3>Robot Learning Data Engine</h3>
           <p class="tag">Turning multi-camera robot demonstrations into time-aligned descriptions, checked against sensor data.</p>
           <ul>
-            <li>Built tools to read bimanual teleoperation episodes: <strong>9 camera streams</strong>, joints and leader-arm commands.</li>
+            <li>Built tools to read bimanual teleoperation episodes: 9 camera streams, joints and leader-arm commands.</li>
             <li>Synchronised all streams on capture time; reported jitter, dropped frames and latency.</li>
-            <li>Generated per-camera and fused episode descriptions with <strong>Qwen3-VL</strong>, grounded in the robot state log.</li>
+            <li>Generated per-camera and fused episode descriptions with Qwen3-VL, grounded in the robot state log.</li>
             <li>Scored blind vs. data-grounded grasp answers to catch false grasps (precision, recall, false-grasp rate).</li>
           </ul>
           <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">ROS 2</span><span class="chip">MCAP</span><span class="chip">Multi-camera sync</span><span class="chip">Tactile sensing</span></div>
@@ -361,7 +361,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>Incubit Inc. · Deep Learning Engineering Intern</span><span class="badge">● 6 months</span></div>
           <h3>3D Point Cloud Segmentation &amp; Classification</h3>
           <p class="tag">Implemented and benchmarked three point-cloud architectures side by side.</p>
-          <div class="pipe"><span>3D scans</span><i>→</i><span>Open3D-ML pipeline</span><i>→</i><span>DGCNN · Point Transformer · SPUNet</span><i>→</i><span>comparison</span></div>
           <ul>
             <li>Implemented DGCNN, Point Transformer and SPUNet in PyTorch with Open3D-ML.</li>
             <li>Trained each model for 3D segmentation and classification.</li>
@@ -384,9 +383,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>UT-Vision Lab · Hasan, Sato</span><span class="badge">● MIRU 2026 · first author</span></div>
           <h3>Assembly Region Segmentation from Video and Step Diagram</h3>
           <p class="tag">New task: segment where assembly happens in a video, using the IKEA step diagram as the query.</p>
-          <div class="pipe"><span>frame + diagram</span><i>→</i><span>SD + ControlNet features</span><i>→</i><span>UNet mask</span><i>→</i><span>temporal transformer + SAM</span></div>
           <ul>
-            <li>Introduced the <strong>assembly region segmentation</strong> task.</li>
+            <li>Introduced the assembly region segmentation task.</li>
             <li>Built a two-stage framework: diffusion features, then temporal refinement.</li>
             <li>Beat the Sketch2Seg baseline at every stage on IKEA Video Manuals.</li>
           </ul>
@@ -401,11 +399,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>UT-Vision Lab · MSc thesis</span><span class="badge">● 2024</span></div>
           <h3>Hand-Object Interaction Anomaly Detection in Egocentric Video</h3>
           <p class="tag">A new task and two new datasets for spotting drops, slips and other mishaps from a head-mounted camera.</p>
-          <div class="pipe"><span>egocentric video</span><i>→</i><span>RAFT optical flow</span><i>→</i><span>GAN reconstructor</span><i>→</i><span>per-frame anomaly score</span></div>
           <ul>
             <li>Proposed the hand-object interaction anomaly detection task.</li>
-            <li>Built two benchmarks (part of the <strong>Egonomaly</strong> dataset): one recorded in the lab, one mined from Ego4D.</li>
-            <li>Developed an <strong>unsupervised</strong> GAN-based framework trained on normal interactions only; optical-flow reconstruction outperformed RGB.</li>
+            <li>Built two benchmarks (part of the Egonomaly dataset): one recorded in the lab, one mined from Ego4D.</li>
+            <li>Developed an unsupervised GAN-based framework trained on normal interactions only; optical-flow reconstruction outperformed RGB.</li>
           </ul>
           <div class="chips"><span class="chip">GAN</span><span class="chip">RAFT</span><span class="chip">Ego4D</span><span class="chip">Anomaly detection</span><span class="chip">ROC-AUC</span></div>
         </div>
@@ -418,9 +415,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>UT-Vision Lab · Yagi, Hasan, Sato</span><span class="badge">● EPIC@CVPR 2022 · MIRU 2022</span></div>
           <h3>Object Instance Identification in Dynamic Environments</h3>
           <p class="tag">A benchmark for recognising the same object instance while people pick it up, move it and use it.</p>
-          <div class="pipe"><span>EPIC-KITCHENS</span><i>→</i><span>instance annotation</span><i>→</i><span>EK-Instance</span><i>→</i><span>identification</span></div>
           <ul>
-            <li>Developed <strong>EK-Instance</strong>: 1,500+ object instances from EPIC-KITCHENS.</li>
+            <li>Developed EK-Instance: 1,500+ object instances from EPIC-KITCHENS.</li>
             <li>Targets identification in dynamic scenes with human-object interaction.</li>
             <li>Extended abstract at the joint Ego4D + EPIC workshop (CVPR 2022); poster at MIRU 2022.</li>
           </ul>
@@ -436,11 +432,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="meta"><span>UT-Vision Lab · Yagi, Hasan, Sato</span><span class="badge">● BMVC 2021 · MIRU 2021 award</span></div>
           <h3>Hand-Object Contact Prediction in Egocentric Video</h3>
           <p class="tag">Semi-supervised contact prediction that learns from cheap pseudo-labels and a few trusted annotations.</p>
-          <div class="pipe"><span>egocentric video</span><i>→</i><span>motion pseudo-labels</span><i>→</i><span>guided progressive label correction</span><i>→</i><span>contact / no contact</span></div>
           <ul>
             <li>Developed a video-based, semi-supervised hand-object contact prediction framework.</li>
             <li>Generated training labels with motion-based pseudo-labelling; improved them with gPLC.</li>
-            <li>Published at <strong>BMVC 2021</strong>; <strong>MIRU 2021 Interactive Presentation Award</strong>.</li>
+            <li>Published at BMVC 2021; MIRU 2021 Interactive Presentation Award.</li>
           </ul>
           <div class="chips"><span class="chip">Semi-supervised</span><span class="chip">Noisy labels</span><span class="chip">Video models</span></div>
           <div class="links"><a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv ↗</a></div>
@@ -496,7 +491,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <h3>Autonomous Fire-Fighting Robot Based on Image Processing</h3>
           <p class="tag">A low-cost robot that finds fire with a webcam, drives to it and puts it out, using classical vision only.</p>
           <ul>
-            <li>Built a fire detector pipeline with <strong>93.89% accuracy</strong> on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
+            <li>Built a fire detector pipeline with 93.89% accuracy on 180 test videos (150 fire, 30 fire-coloured look-alikes).</li>
             <li>Raspberry Pi 3 for vision; Arduino for motors, sonar, IR sensor and extinguisher arm.</li>
           </ul>
           <div class="chips"><span class="chip">OpenCV</span><span class="chip">Raspberry Pi</span><span class="chip">Arduino</span><span class="chip">Sensor fusion</span></div>
