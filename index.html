@@ -152,6 +152,8 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .steps li{counter-increment:s;position:relative;padding-left:30px!important}
 .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font:11px/18px var(--mono);text-align:center;color:var(--accent)}
 
+.stack{display:flex;flex-direction:column;gap:32px}
+
 /* experience timeline */
 .timeline{position:relative;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -213,9 +215,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 <nav>
   <div class="wrap">
     <div class="navlinks">
-      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -247,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
         <a class="btn" href="https://scholar.google.co.jp/citations?user=uxljLmsAAAAJ&hl=en" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Scholar</a>
       </div>
-      <div class="loc mono">✉ <a href="mailto:muhammadtasnimulhasan@gmail.com">muhammadtasnimulhasan@gmail.com</a><br>Tokyo, Japan</div>
+      <div class="loc mono" id="contact">✉ <a href="mailto:muhammadtasnimulhasan@gmail.com">muhammadtasnimulhasan@gmail.com</a><br>Tokyo, Japan</div>
     </div>
     <div class="detect portrait">
       <img src="assets/img/portrait.jpg" alt="Md Tasnimul Hasan in graduation gown at The University of Tokyo">
@@ -287,10 +289,93 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <p class="sec-sub">Industry roles in Tokyo, alongside graduate research at The University of Tokyo.</p>
+    <div class="timeline">
+      <div class="job now">
+        <h3>Computer Vision / AI Engineer</h3>
+        <div class="where">FingerVision Inc. (株式会社FingerVision), Tokyo · current · 3 years</div>
+        <ul>
+          <li>Leveraged Vision-Language Models (VLMs) to enable robots to understand visual scenes, follow natural-language instructions, and acquire physical skills through human demonstrations and teleoperation.</li>
+          <li>Developed and deployed end-to-end perception systems for (1) Kitchen Robotics and (2) Food Analysis, spanning object detection, instance segmentation, multi-object tracking, anomaly detection, and robot motion planning.</li>
+          <li>Optimized and benchmarked Qwen-VL, YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR, and D-FINE; developed custom datasets and SAM / SAM 2-based automated annotation pipelines.</li>
+          <li>Deployed vision pipelines on physical robots with ROS 2.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Research Assistant (AI)</h3>
+        <div class="where">Sony Computer Science Laboratories (Sony CSL), Tokyo · 2 years</div>
+        <ul>
+          <li>Developed AI solutions for two projects: (1) Greenwashing Detection and (2) Remittance Anomaly Detection.</li>
+          <li>Applied and fine-tuned LLMs, integrating Retrieval-Augmented Generation (RAG) pipelines for document analysis, knowledge retrieval, and anomaly detection using proprietary financial datasets.</li>
+          <li>Developed LLM-powered solutions to extract insights from financial documents and improve contextual understanding of domain-specific information.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Deep Learning Engineering Intern</h3>
+        <div class="where">Incubit Inc. (株式会社インキュビット), Tokyo · 6 months</div>
+        <ul>
+          <li>Implemented and benchmarked 3D point cloud models DGCNN, Point Transformer, and SPU-Net for segmentation and classification using PyTorch and Open3D-ML.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Student Researcher</h3>
+        <div class="where">Y. Sato Laboratory (UT-Vision), The University of Tokyo</div>
+        <ul>
+          <li><strong>Assembly Region Segmentation from Video and Assembly Step Diagram (MIRU 2026):</strong> Introduced a novel task and two-stage framework combining a sketch-to-image diffusion model (Stable Diffusion + ControlNet) with a temporal transformer to segment assembly regions in video using step diagrams as queries.</li>
+          <li><strong>Hand-Object Interaction Anomaly Detection in Egocentric Videos (MSc Thesis 2024):</strong> Developed an unsupervised GAN-based framework for detecting anomalous hand-object interactions in egocentric videos, introducing two benchmark datasets and leveraging optical flow reconstruction for improved anomaly detection in diverse real-world environments.</li>
+          <li><strong>Object Instance Identification in Dynamic Environments from Egocentric Videos (EPIC@CVPR 2022 Extended Abstract):</strong> Developed a benchmark of 1,500+ object instances from the EPIC-KITCHENS dataset to investigate object instance identification in dynamic, human-object interaction environments.</li>
+          <li><strong>Hand-Object Contact Prediction in Egocentric Videos (BMVC 2021):</strong> Developed a semi-supervised video-based hand-object contact prediction framework using motion-based pseudo-labeling and guided progressive label correction to improve training data quality with limited trusted annotations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><h2>Education</h2></div>
+    <p class="sec-sub">Trained in computer vision at The University of Tokyo, with an electrical engineering foundation from BUET.</p>
+    <div class="edu">
+      <div class="edu-item"><div><h4>Doctor of Philosophy (enrolled)</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo. Transitioning to an industry career in 2027.</p></div><div class="g">Y. Sato Lab</div></div>
+      <div class="edu-item"><div><h4>MSc (Master of Arts and Science)</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo.</p></div><div class="g">The University of Tokyo</div></div>
+      <div class="edu-item"><div><h4>Graduate Research Student</h4><p>Graduate School of Information Science and Technology, The University of Tokyo.</p></div><div class="g">Y. Sato Lab</div></div>
+      <div class="edu-item"><div><h4>BSc in Electrical &amp; Electronic Engineering</h4><p>Bangladesh University of Engineering and Technology (BUET), Dhaka.</p></div><div class="g">BUET</div></div>
+    </div>
+
+    <div class="stack" style="margin-top:36px">
+      <div>
+        <h3 class="small">Scholarships &amp; awards</h3>
+        <ul class="list">
+          <li><b>MEXT (Monbukagakusho) Scholarship</b>, Japanese Government</li>
+          <li><b>MIRU 2021 Interactive Presentation Award</b>, Japan</li>
+          <li><b>Dean's Merit List</b>, BUET</li>
+          <li><b>Undergraduate Admission Test Scholarship</b>, top positions in the entrance exam</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="small">Robotics activities</h3>
+        <ul class="list">
+          <li><b>Vice President</b>, BUET Robotics Society</li>
+          <li><b>2nd place</b>, International Robotics Challenge Final, IIT Bombay, India</li>
+          <li><b>1st place</b>, International Robotics Challenge, Bangladesh Round, BUET</li>
+          <li><b>1st place</b>, National Robotics Festival (ESAB), Bangladesh</li>
+          <li><b>1st place</b>, EEE Day robotics segment, Leading University, Sylhet</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin:28px 0 0;font-size:14.5px">Languages: English (TOEFL 108/120, IELTS 7.5/9.0) · Bengali (native) · Japanese (N4, in progress)</p>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head"><h2>Selected projects</h2></div>
+    <div class="sec-head"><h2>Projects</h2></div>
 
     <div class="filters" role="tablist">
       <button class="on" data-f="all">All</button>
@@ -524,89 +609,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head"><h2>Experience</h2></div>
-    <p class="sec-sub">Industry roles in Tokyo, alongside graduate research at The University of Tokyo.</p>
-    <div class="timeline">
-      <div class="job now">
-        <h3>Computer Vision / AI Engineer</h3>
-        <div class="where">FingerVision Inc. (株式会社FingerVision), Tokyo · current · 3 years</div>
-        <ul>
-          <li>Leveraged Vision-Language Models (VLMs) to enable robots to understand visual scenes, follow natural-language instructions, and acquire physical skills through human demonstrations and teleoperation.</li>
-          <li>Developed and deployed end-to-end perception systems for (1) Kitchen Robotics and (2) Food Analysis, spanning object detection, instance segmentation, multi-object tracking, anomaly detection, and robot motion planning.</li>
-          <li>Optimized and benchmarked Qwen-VL, YOLO, Mask R-CNN, Mask2Former, MaskDINO, RF-DETR, RT-DETR, and D-FINE; developed custom datasets and SAM / SAM 2-based automated annotation pipelines.</li>
-          <li>Deployed vision pipelines on physical robots with ROS 2.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Research Assistant (AI)</h3>
-        <div class="where">Sony Computer Science Laboratories (Sony CSL), Tokyo · 2 years</div>
-        <ul>
-          <li>Developed AI solutions for two projects: (1) Greenwashing Detection and (2) Remittance Anomaly Detection.</li>
-          <li>Applied and fine-tuned LLMs, integrating Retrieval-Augmented Generation (RAG) pipelines for document analysis, knowledge retrieval, and anomaly detection using proprietary financial datasets.</li>
-          <li>Developed LLM-powered solutions to extract insights from financial documents and improve contextual understanding of domain-specific information.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Deep Learning Engineering Intern</h3>
-        <div class="where">Incubit Inc. (株式会社インキュビット), Tokyo · 6 months</div>
-        <ul>
-          <li>Implemented and benchmarked 3D point cloud models DGCNN, Point Transformer, and SPU-Net for segmentation and classification using PyTorch and Open3D-ML.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Student Researcher</h3>
-        <div class="where">Y. Sato Laboratory (UT-Vision), The University of Tokyo</div>
-        <ul>
-          <li><strong>Assembly Region Segmentation from Video and Assembly Step Diagram (MIRU 2026):</strong> Introduced a novel task and two-stage framework combining a sketch-to-image diffusion model (Stable Diffusion + ControlNet) with a temporal transformer to segment assembly regions in video using step diagrams as queries.</li>
-          <li><strong>Hand-Object Interaction Anomaly Detection in Egocentric Videos (MSc Thesis 2024):</strong> Developed an unsupervised GAN-based framework for detecting anomalous hand-object interactions in egocentric videos, introducing two benchmark datasets and leveraging optical flow reconstruction for improved anomaly detection in diverse real-world environments.</li>
-          <li><strong>Object Instance Identification in Dynamic Environments from Egocentric Videos (EPIC@CVPR 2022 Extended Abstract):</strong> Developed a benchmark of 1,500+ object instances from the EPIC-KITCHENS dataset to investigate object instance identification in dynamic, human-object interaction environments.</li>
-          <li><strong>Hand-Object Contact Prediction in Egocentric Videos (BMVC 2021):</strong> Developed a semi-supervised video-based hand-object contact prediction framework using motion-based pseudo-labeling and guided progressive label correction to improve training data quality with limited trusted annotations.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="wrap">
-    <div class="sec-head"><h2>Education &amp; recognition</h2></div>
-    <p class="sec-sub">Trained in computer vision at The University of Tokyo, with an electrical engineering foundation from BUET.</p>
-    <div class="edu">
-      <div class="edu-item"><div><h4>Doctor of Philosophy (enrolled)</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo. Transitioning to an industry career in 2027.</p></div><div class="g">Y. Sato Lab</div></div>
-      <div class="edu-item"><div><h4>MSc (Master of Arts and Science)</h4><p>Dept. of Emerging Design and Informatics, Graduate School of Interdisciplinary Information Studies, The University of Tokyo.</p></div><div class="g">The University of Tokyo</div></div>
-      <div class="edu-item"><div><h4>Graduate Research Student</h4><p>Graduate School of Information Science and Technology, The University of Tokyo.</p></div><div class="g">Y. Sato Lab</div></div>
-      <div class="edu-item"><div><h4>BSc in Electrical &amp; Electronic Engineering</h4><p>Bangladesh University of Engineering and Technology (BUET), Dhaka.</p></div><div class="g">BUET</div></div>
-    </div>
-
-    <div class="grid2" style="margin-top:36px">
-      <div>
-        <h3 class="small">Scholarships &amp; awards</h3>
-        <ul class="list">
-          <li><b>MEXT (Monbukagakusho) Scholarship</b>, Japanese Government</li>
-          <li><b>MIRU 2021 Interactive Presentation Award</b>, Japan</li>
-          <li><b>Dean's Merit List</b>, BUET</li>
-          <li><b>Undergraduate Admission Test Scholarship</b>, top positions in the entrance exam</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="small">Robotics activities</h3>
-        <ul class="list">
-          <li><b>Vice President</b>, BUET Robotics Society</li>
-          <li><b>2nd place</b>, International Robotics Challenge Final, IIT Bombay, India</li>
-          <li><b>1st place</b>, International Robotics Challenge, Bangladesh Round, BUET</li>
-          <li><b>1st place</b>, National Robotics Festival (ESAB), Bangladesh</li>
-          <li><b>1st place</b>, EEE Day robotics segment, Leading University, Sylhet</li>
-        </ul>
-      </div>
-    </div>
-    <p class="sec-sub" style="margin:28px 0 0;font-size:14.5px">Languages: English (TOEFL 108/120, IELTS 7.5/9.0) · Bengali (native) · Japanese (N4, in progress)</p>
-  </div>
-</section>
-
 <!-- PUBLICATIONS -->
 <section id="publications">
   <div class="wrap">
@@ -646,7 +648,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact" id="open-to">
   <div class="wrap">
     <h2>Let's build perception that works in the real world.</h2>
     <p>Open to Computer Vision, Perception and AI Engineer roles in robotics and multimodal AI.<br>Based in Tokyo.</p>
