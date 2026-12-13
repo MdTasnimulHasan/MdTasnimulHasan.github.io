@@ -374,29 +374,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
         </div>
       </article>
 
-      <!-- Week-long grounding -->
-      <article class="proj" data-cat="research vlm">
-        <div class="media">
-          <div class="triptych">
-            <figure><img class="zoom" src="assets/img/ego-day1.png" alt="Day 1 look-alike frame" loading="lazy"><figcaption>Day 1 · look-alike</figcaption></figure>
-            <figure><img class="zoom" src="assets/img/ego-day7.png" alt="Day 7 look-alike frame" loading="lazy"><figcaption>Day 7 · look-alike</figcaption></figure>
-            <figure><img class="zoom" src="assets/img/ego-day3.jpg" alt="Day 3 matching frame" loading="lazy"><figcaption>Day 3 · match ✓</figcaption></figure>
-          </div>
-        </div>
-        <div class="body">
-          <div class="meta"><span>UT-Vision Lab, The University of Tokyo</span><span class="badge">● ongoing research 2026</span></div>
-          <h3>Week-Long Egocentric Video Grounding</h3>
-          <p class="tag">Find the few seconds a text query describes in one person's whole week of first-person video.</p>
-          <div class="pipe"><span>EgoLife: a week of video</span><i>→</i><span>GPT-4o candidate selection</span><i>→</i><span>Qwen3-VL coarse-to-fine</span><i>→</i><span>(day, start, end)</span></div>
-          <ul>
-            <li>Defined a new task: <strong>temporal grounding over a full week</strong> of egocentric video.</li>
-            <li>Built a dataset of <strong>1,009 human-checked queries</strong> over 6 people × 7 days.</li>
-            <li>Proposed a training-free, coarse-to-fine baseline with Qwen3-VL (re-ranking at nested time scales).</li>
-          </ul>
-          <div class="chips"><span class="chip">Qwen3-VL</span><span class="chip">GPT-4o</span><span class="chip">Temporal grounding</span><span class="chip">Long video</span></div>
-        </div>
-      </article>
-
       <!-- Assembly -->
       <article class="proj flip" data-cat="research">
         <div class="media">
@@ -588,7 +565,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
         <h3>Student Researcher</h3>
         <div class="where">Y. Sato Laboratory (UT-Vision), The University of Tokyo</div>
         <ul>
-          <li><strong>Week-Long Egocentric Video Grounding (2026):</strong> Defined a new task of temporal grounding over a full week of egocentric video, built a dataset of 1,009 human-checked queries over 6 people × 7 days, and proposed a training-free coarse-to-fine baseline with Qwen3-VL.</li>
           <li><strong>Assembly Region Segmentation from Video and Assembly Step Diagram (MIRU 2026):</strong> Introduced a novel task and two-stage framework combining a sketch-to-image diffusion model (Stable Diffusion + ControlNet) with a temporal transformer to segment assembly regions in video using step diagrams as queries.</li>
           <li><strong>Hand-Object Interaction Anomaly Detection in Egocentric Videos (MSc Thesis 2024):</strong> Developed an unsupervised GAN-based framework for detecting anomalous hand-object interactions in egocentric videos, introducing two benchmark datasets and leveraging optical flow reconstruction for improved anomaly detection in diverse real-world environments.</li>
           <li><strong>Object Instance Identification in Dynamic Environments from Egocentric Videos (EPIC@CVPR 2022 Extended Abstract):</strong> Developed a benchmark of 1,500+ object instances from the EPIC-KITCHENS dataset to investigate object instance identification in dynamic, human-object interaction environments.</li>
