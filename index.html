@@ -82,7 +82,10 @@ h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:
 .stat .n em{font-style:normal;color:var(--accent)}
 .stat .l{color:var(--muted);font-size:13.5px}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-.degrees{margin-top:44px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--muted)}
+.degrees{margin-top:44px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);display:grid;grid-template-columns:1.6fr 1fr;gap:20px 40px;font-size:16px;color:var(--muted)}
+.degrees .grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.degrees .lbl{font:600 12px var(--mono);color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+@media(max-width:800px){.degrees{grid-template-columns:1fr}}
 .degrees b{color:var(--accent);font-weight:700}
 .logos{margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
 
@@ -249,10 +252,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
   </div>
   <div class="wrap">
     <div class="degrees">
-      <div><b>MSc</b>, The University of Tokyo (東京大学)</div>
-      <div><b>BSc</b>, Bangladesh University of Engineering and Technology (BUET)</div>
+      <div class="grp">
+        <div class="lbl">Academic</div>
+        <div><b>MSc</b>, The University of Tokyo (東京大学)</div>
+        <div><b>BSc</b>, Bangladesh University of Engineering and Technology (BUET)</div>
+      </div>
+      <div class="grp">
+        <div class="lbl">Work</div>
+        <div>FingerVision · Sony CSL · Incubit</div>
+      </div>
     </div>
-    <div class="logos"><div>FingerVision · Sony CSL · Incubit</div><div>UT-Vision Lab, The University of Tokyo · Bangladesh University of Engineering and Technology (BUET)</div></div>
   </div>
 </header>
 
