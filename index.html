@@ -7,7 +7,7 @@
 <meta name="description" content="Md Tasnimul Hasan: Computer Vision / AI Engineer in Tokyo with 5+ years in computer vision and machine learning. 3 years building perception for real robots at FingerVision.">
 <meta property="og:title" content="Md Tasnimul Hasan · Computer Vision, Perception & AI Engineer">
 <meta property="og:description" content="Robot perception, vision-language models, egocentric video understanding and 3D vision. Tokyo, Japan.">
-<meta property="og:image" content="assets/img/kitchen.jpg">
+<meta property="og:image" content="assets/img/portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -68,6 +68,7 @@ h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:
 /* detection frame visual */
 .detect{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000}
 .detect img{width:100%;aspect-ratio:4/3.2;object-fit:cover;opacity:.92}
+.detect.portrait img{aspect-ratio:1/1;opacity:1;object-position:center 40%}
 .detect .corner{position:absolute;width:22px;height:22px;border:2px solid var(--accent2)}
 .detect .tl{top:10px;left:10px;border-right:none;border-bottom:none}
 .detect .tr{top:10px;right:10px;border-left:none;border-bottom:none}
@@ -223,10 +224,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="namerow">
-        <h1>Md Tasnimul Hasan</h1>
-        <img class="avatar" src="assets/img/profile.jpg" alt="Photo of Md Tasnimul Hasan">
-      </div>
+      <h1>Md Tasnimul Hasan</h1>
       <div class="roles">
         <span class="role"><b>▸</b> Computer Vision Engineer</span>
         <span class="role"><b>▸</b> Perception Engineer</span>
@@ -250,11 +248,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
       </div>
       <div class="loc mono">✉ <a href="mailto:muhammadtasnimulhasan@gmail.com">muhammadtasnimulhasan@gmail.com</a><br>Tokyo, Japan</div>
     </div>
-    <div class="detect">
-      <img src="assets/img/kitchen.jpg" alt="Kitchen robot holding a bowl, with the bowl highlighted by an instance segmentation mask">
-      <div class="scan"></div>
+    <div class="detect portrait">
+      <img src="assets/img/portrait.jpg" alt="Md Tasnimul Hasan in graduation gown at The University of Tokyo">
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <div class="hud"><span>kitchen_robot · <i>instance_seg</i></span><span>FingerVision</span></div>
     </div>
   </div>
   <div class="wrap">
