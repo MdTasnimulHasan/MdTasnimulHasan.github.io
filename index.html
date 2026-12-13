@@ -439,6 +439,41 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
         </div>
       </article>
 
+      <!-- Sony CSL -->
+      <div class="proj-group" data-cat="vlm">
+        <h3 class="small">LLM / RAG work · Sony CSL</h3>
+      <div class="grid2">
+        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+          <div class="body">
+            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+            <h3>Greenwashing Detection</h3>
+            <p class="tag">LLMs with retrieval-augmented generation to assess ESG claims in financial documents.</p>
+            <ul class="steps">
+              <li>Parse sustainability and annual reports into short passages.</li>
+              <li>Embed each chunk and store it in a vector index.</li>
+              <li>Retrieve the top-k evidence passages for each ESG claim.</li>
+              <li>An LLM reads claim + evidence and judges whether it is supported or likely greenwashing, citing its sources.</li>
+            </ul>
+            <div class="chips"><span class="chip">LLM fine-tuning</span><span class="chip">RAG</span><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
+          </div>
+        </article>
+        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
+          <div class="body">
+            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
+            <h3>Remittance Anomaly Detection</h3>
+            <p class="tag">Deep learning and LLMs to find unusual money transfers in confidential financial data.</p>
+            <ul class="steps">
+              <li>Remittance records: amount, countries, timing, sender / receiver history.</li>
+              <li>An anomaly model learns normal patterns and scores each transfer.</li>
+              <li>For high-score transfers, RAG pulls related past cases and reference knowledge.</li>
+              <li>An LLM confirms the anomaly and explains why, for analysts.</li>
+            </ul>
+            <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">PyTorch</span></div>
+          </div>
+        </article>
+      </div>
+      </div>
+
       <!-- Point cloud -->
       <article class="proj flip" data-cat="3d">
         <div class="media contain"><img class="zoom" src="assets/img/pointcloud.jpg" alt="3D point cloud segmentation results" loading="lazy"></div>
@@ -526,41 +561,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
           <div class="links"><a href="https://arxiv.org/abs/2110.10174" target="_blank" rel="noopener">arXiv ↗</a></div>
         </div>
       </article>
-
-      <!-- Sony CSL -->
-      <div class="proj-group" data-cat="vlm">
-        <h3 class="small">LLM / RAG work · Sony CSL</h3>
-      <div class="grid2">
-        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
-          <div class="body">
-            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
-            <h3>Greenwashing Detection</h3>
-            <p class="tag">LLMs with retrieval-augmented generation to assess ESG claims in financial documents.</p>
-            <ul class="steps">
-              <li>Parse sustainability and annual reports into short passages.</li>
-              <li>Embed each chunk and store it in a vector index.</li>
-              <li>Retrieve the top-k evidence passages for each ESG claim.</li>
-              <li>An LLM reads claim + evidence and judges whether it is supported or likely greenwashing, citing its sources.</li>
-            </ul>
-            <div class="chips"><span class="chip">LLM fine-tuning</span><span class="chip">RAG</span><span class="chip">PyTorch</span><span class="chip">Transformers</span></div>
-          </div>
-        </article>
-        <article class="proj" data-cat="vlm" style="grid-template-columns:1fr">
-          <div class="body">
-            <div class="meta"><span>Sony CSL · Research Assistant (AI)</span><span class="badge">● 2 years</span></div>
-            <h3>Remittance Anomaly Detection</h3>
-            <p class="tag">Deep learning and LLMs to find unusual money transfers in confidential financial data.</p>
-            <ul class="steps">
-              <li>Remittance records: amount, countries, timing, sender / receiver history.</li>
-              <li>An anomaly model learns normal patterns and scores each transfer.</li>
-              <li>For high-score transfers, RAG pulls related past cases and reference knowledge.</li>
-              <li>An LLM confirms the anomaly and explains why, for analysts.</li>
-            </ul>
-            <div class="chips"><span class="chip">Anomaly detection</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">PyTorch</span></div>
-          </div>
-        </article>
-      </div>
-      </div>
 
       <!-- Fire robot -->
       <article class="proj flip" data-cat="classic perception">
