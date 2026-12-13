@@ -46,6 +46,10 @@ nav .wrap{display:flex;align-items:center;justify-content:flex-end;height:60px}
 .hero-grid>*,.proj>*,.grid2>*,.focus>*,.skills>*{min-width:0}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.namerow{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+.namerow h1{margin:0}
+.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(34,211,238,.12);flex-shrink:0}
+@media(max-width:560px){.avatar{width:80px;height:80px}}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .role{font-family:var(--mono);font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--bg2)}
@@ -219,7 +223,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1>Md Tasnimul Hasan</h1>
+      <div class="namerow">
+        <h1>Md Tasnimul Hasan</h1>
+        <img class="avatar" src="assets/img/profile.jpg" alt="Photo of Md Tasnimul Hasan">
+      </div>
       <div class="roles">
         <span class="role"><b>▸</b> Computer Vision Engineer</span>
         <span class="role"><b>▸</b> Perception Engineer</span>
