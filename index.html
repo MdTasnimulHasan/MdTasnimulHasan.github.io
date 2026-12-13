@@ -128,6 +128,7 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px;width:100%}
 .triptych figure{margin:0}
 .triptych img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.triptych.fit img{object-fit:contain;background:#fff}
 .triptych figcaption{font:12px var(--mono);color:var(--muted);text-align:center;margin-top:6px}
 .proj .body{padding:26px 28px}
 .meta{font:12.5px var(--mono);color:var(--accent);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -386,6 +387,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
       <button data-f="research">Research</button>
       <button data-f="3d">3D vision</button>
       <button data-f="classic">Classical image processing</button>
+      <button data-f="iot">IoT</button>
     </div>
 
     <div class="projects">
@@ -603,6 +605,31 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
             <li>Built an OpenCV pipeline on real samples from Dhaka Medical College Hospital.</li>
           </ul>
           <div class="chips"><span class="chip">OpenCV</span><span class="chip">Thresholding</span><span class="chip">Contours</span><span class="chip">Medical imaging</span></div>
+        </div>
+      </article>
+
+      <!-- IoT automation -->
+      <article class="proj" data-cat="iot">
+        <div class="media">
+          <div class="triptych fit">
+            <figure><img class="zoom" src="assets/img/iot-arch.jpg" alt="System architecture: ESP8266 sensor nodes, MQTT broker on Raspberry Pi and monitoring software" loading="lazy"><figcaption>Architecture</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/iot-people.jpg" alt="People detected in superstore CCTV footage" loading="lazy"><figcaption>People counting</figcaption></figure>
+            <figure><img class="zoom" src="assets/img/iot-heatmap.jpg" alt="Temperature heat map of the store" loading="lazy"><figcaption>Heat map</figcaption></figure>
+          </div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>BUET, Dept. of EEE</span><span class="badge">● WiSPNET 2019</span></div>
+          <h3>Cyber-Secured MQTT-Based Offline Automation System</h3>
+          <p class="tag">An offline IoT system that monitors and controls ACs, chillers and refrigerators in a superstore from one dashboard, with no exposure to Internet-based attacks.</p>
+          <ul>
+            <li>Ran an offline MQTT network with an Eclipse Mosquitto broker on a Raspberry Pi; ESP8266 nodes with DHT22 sensors publish temperature and humidity, discovered through mDNS.</li>
+            <li>Counted people in CCTV footage with HOG features and a linear SVM in OpenCV to estimate occupancy.</li>
+            <li>Set AC temperatures automatically with the ISO 7730 PMV thermal-comfort model from temperature, humidity and occupancy.</li>
+            <li>Controlled ACs with ESP8266-driven infrared signals, using a trainer module that learns the codes of each AC remote.</li>
+            <li>Built monitoring software with manual control, history graphs and a live temperature heat map of the store.</li>
+          </ul>
+          <div class="chips"><span class="chip">IoT</span><span class="chip">MQTT</span><span class="chip">Raspberry Pi</span><span class="chip">ESP8266</span><span class="chip">OpenCV</span><span class="chip">HOG + SVM</span><span class="chip">Python</span></div>
+          <div class="links"><a href="https://ieeexplore.ieee.org/document/9032743" target="_blank" rel="noopener">IEEE Xplore ↗</a></div>
         </div>
       </article>
 
