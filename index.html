@@ -125,6 +125,8 @@ h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:800}
 .proj .media{background:#05080f;display:flex;align-items:center;justify-content:center;min-height:240px;position:relative}
 .proj .media > img{width:100%;height:100%;object-fit:cover}
 .proj .media.contain > img{object-fit:contain;padding:14px}
+.proj .media.vstack{flex-direction:column;gap:6px;padding:6px}
+.proj .media.vstack > img{flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:cover;border-radius:4px}
 .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px;width:100%}
 .triptych figure{margin:0}
 .triptych img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
@@ -394,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-siz
 
       <!-- Food robotics -->
       <article class="proj flip" data-cat="perception">
-        <div class="media"><img class="zoom" src="assets/img/food.jpg" alt="FingerVision gripper picking fried chicken from a tray" loading="lazy"></div>
+        <div class="media vstack"><img class="zoom" src="assets/img/food1.jpg" alt="Food robot working alongside staff on a food production line" loading="lazy"><img class="zoom" src="assets/img/food2.jpg" alt="Food robot arm with soft gripper handling food inside its cell" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span>FingerVision Inc. · CV / AI Engineer</span><span class="badge">● production</span></div>
           <h3>Food Robotics</h3>
